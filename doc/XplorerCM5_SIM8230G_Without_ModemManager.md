@@ -585,10 +585,66 @@ $ sudo modem-manager.mmcli -L
 Found 1 modems:
     /org/freedesktop/ModemManager1/Modem/0 [description]
 ```
-
+# TEST THE GNSS
+Open AT command minicom on ttyUSB6 with Option 4xRS232 Rx Only :
+```
+sudo minicom -D /dev/ttyUSB6
+```
+or without this option on ttyUSB2 :
+```
+sudo minicom -D /dev/ttyUSB2
+```
+Activate the GNSS :
+```
+ATE1
+AT+CGPS=1
+AT+CGPSINFO
+AT+CGPSAUTO=1
+```
+Open another SSH session and another minicom to view the GNSS NMEA0183 data:
+Open GNSS minicom on ttyUSB5 with Option 4xRS232 Rx Only :
+```
+sudo minicom -D /dev/ttyUSB5
+```
+or without this option on ttyUSB1:
+```
+sudo minicom -D /dev/ttyUSB1
+```
+Place the GNSS antenna outside and wait a few minutes, you must see a valid time and position in GBGGA
+```
+$GPGGA,085249.00,4744.511762,N,00324.458541,W,1,08,0.6,50.8,M,51.2,M,,*40       
+$GBGGA,085249.00,4744.511762,N,00324.458541,W,1,12,0.6,50.8,M,51.2,M,,*59       
+$GNGGA,085249.00,4744.511762,N,00324.458541,W,1,12,0.6,50.8,M,51.2,M,,*55       
+$GNGNS,085249.00,4744.511762,N,00324.458541,W,AANANN,24,0.6,50.8,51.2,,,V*0F    
+$GPVTG,,T,359.4,M,0.0,N,0.0,K,A*06                                              
+$GBVTG,,T,359.4,M,0.0,N,0.0,K,A*14                                              
+$GNVTG,,T,359.4,M,0.0,N,0.0,K,A*18                                              
+$GPRMC,085249.00,A,4744.511762,N,00324.458541,W,0.0,,011226,0.6,E,A,V*78        
+$GBRMC,085249.00,A,4744.511762,N,00324.458541,W,0.0,,011226,0.6,E,A,V*6A        
+$GNRMC,085249.00,A,4744.511762,N,00324.458541,W,0.0,,011226,0.6,E,A,V*66        
+$GPGSA,A,2,05,15,18,20,22,23,24,30,,,,,0.9,0.6,0.7,1*28                         
+$GBGSA,A,2,19,19,19,21,21,22,22,36,36,36,39,39,0.9,0.6,0.7,4*3C                 
+$GNGSA,A,2,05,15,18,20,22,23,24,30,,,,,0.9,0.6,0.7,1*36                         
+$GNGSA,A,2,71,73,79,,,,,,,,,,0.9,0.6,0.7,2*37                                   
+$GNGSA,A,2,219,219,219,221,221,222,222,236,236,236,239,239,0.9,0.6,0.7,4*30     
+$GNGSA,A,2,,,,,,,,,,,,,0.9,0.6,0.7,3*3A                                         
+$GNGSA,A,2,,,,,,,,,,,,,0.9,0.6,0.7,5*3C                                         
+$GNGSA,A,2,,,,,,,,,,,,,0.9,0.6,0.7,6*3F                                         
+$GPGSV,2,1,07,05,45,194,32,14,48,081,26,15,56,299,47,18,15,283,39,1*65          
+$GPGSV,2,2,07,20,84,039,39,23,16,321,43,24,25,250,40,1*5E                       
+$GLGSV,2,1,07,70,67,101,19,86,06,278,20,73,38,196,28,80,73,082,17,1*7E          
+$GLGSV,2,2,07,79,22,034,25,69,18,121,19,71,42,319,42,1*40                       
+$GBGSV,2,1,07,39,26,209,36,36,71,159,31,22,82,277,40,21,28,308,32,1*71          
+$GBGSV,2,2,07,19,39,135,24,14,05,310,25,12,13,133,26,1*43                       
+$GPGSV,1,1,02,21,21,168,15,30,31,063,22,8*60                                    
+$GBGSV,2,1,05,19,39,135,20,21,28,308,36,22,82,277,23,36,71,159,18,5*7A          
+$GBGSV,2,2,05,39,26,209,28,5*48                                                 
+$GBGSV,2,1,05,19,39,135,28,21,28,308,45,22,82,277,44,36,71,159,30,3*7B          
+$GBGSV,2,2,05,39,26,209,39,3*4E                                                 
+```
+You an also verify the number of satellites and radio Quality in dB-Hz in the GPGSV sentence
 
 # 5G RED-CAP (3GPP 5G Release 17)
-Compatible with Direct To Cell
 
 https://www.waveshare.com/sim8230g-m2.htm
 https://www.waveshare.com/wiki/SIM8230G-M2
