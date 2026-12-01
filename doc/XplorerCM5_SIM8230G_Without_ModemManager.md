@@ -597,6 +597,7 @@ sudo minicom -D /dev/ttyUSB2
 Activate the GNSS :
 ```
 ATE1
+AT+CGPS=0
 AT+CGPS=1
 AT+CGPSINFO
 AT+CGPSAUTO=1
