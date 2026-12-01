@@ -611,7 +611,7 @@ or without this option on ttyUSB1:
 ```
 sudo minicom -D /dev/ttyUSB1
 ```
-Place the GNSS antenna outside and wait a few minutes, you must see a valid time and position in GBGGA
+Place the GNSS antenna outside and wait a few minutes, you must see a valid time and position in GPGGA
 ```
 $GPGGA,085249.00,4744.511762,N,00324.458541,W,1,08,0.6,50.8,M,51.2,M,,*40       
 $GBGGA,085249.00,4744.511762,N,00324.458541,W,1,12,0.6,50.8,M,51.2,M,,*59       
