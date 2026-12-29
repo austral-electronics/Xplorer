@@ -2557,6 +2557,17 @@ In chapter 3, we looked at how to modify an existing Debian image to adapt it fo
 You can find the more documentation [here](https://raspberrypi.github.io/rpi-image-gen/#_viewing_documentation).
 For the tool used to create the Raspberry Pi OS distribution, please go to [https://github.com/RPi-Distro/pi-gen](https://github.com/RPi-Distro/pi-gen)
 
+> [!IMPORTANT]
+> This tutorial has been tested with **rpi-image-gen v2.8.0-31-ga50372b**.
+> Make sure to use this version, as newer versions may generate `cmdline.txt` at a later build stage, causing the `hw-support.yaml` customization hook in step 6 to fail.
+>
+> The expected output of `git describe --tags --always` in step 2 is:> ```
+> v2.8.0-31-ga50372b
+> ```
+
+
+
+
 1) Install **rpi-image-gen** and **PiShrink** with:
 ```
 sudo apt-get install git
@@ -2569,6 +2580,8 @@ cd ..
 2) First, clear the working directory and test creating an headless trixie image for the Raspberry CM5 without any customization for the XplorerCM5 hardware :
 ```
 cd rpi-image-gen
+git checkout --detach a50372b
+git describe --tags --always
 sudo rm -rf /home/xplr/rpi-image-gen/work
 sudo ./install_deps.sh
 ./rpi-image-gen build -c ./config/trixie-minbase.yaml -- IGconf_device_layer=rpi-cm5
